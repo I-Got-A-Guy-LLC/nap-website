@@ -24,14 +24,17 @@ export interface HolidayClosureConfig {
 
 // Set to null when no holiday closure is active.
 export const ACTIVE_CLOSURE: HolidayClosureConfig | null = {
-  id: "thanksgiving-2026",
+  id: "winter-break-2026",
   bannerText:
-    "Happy Thanksgiving! Murfreesboro (Nov 25), Nolensville (Nov 26), and Smyrna (Nov 27) will not meet Thanksgiving week. Manchester meets as usual Tuesday, Nov 24. All groups are back the following week.",
-  showThrough: "2026-11-27",
+    "Happy holidays! NAP is on winter break: Nolensville (Dec 24, Dec 31), Smyrna (Dec 25, Jan 1), Manchester (Dec 29), Murfreesboro (Dec 30). All chapters are back the week of January 5.",
+  showThrough: "2027-01-04",
   closures: [
-    { date: "2026-11-25", citySlug: "murfreesboro", city: "Murfreesboro", day: "Wednesday", reason: "Thanksgiving week" },
-    { date: "2026-11-26", citySlug: "nolensville", city: "Nolensville", day: "Thursday", reason: "Thanksgiving week" },
-    { date: "2026-11-27", citySlug: "smyrna", city: "Smyrna", day: "Friday", reason: "Thanksgiving week" },
+    { date: "2026-12-24", citySlug: "nolensville", city: "Nolensville", day: "Thursday", reason: "Winter break" },
+    { date: "2026-12-25", citySlug: "smyrna", city: "Smyrna", day: "Friday", reason: "Winter break" },
+    { date: "2026-12-29", citySlug: "manchester", city: "Manchester", day: "Tuesday", reason: "Winter break" },
+    { date: "2026-12-30", citySlug: "murfreesboro", city: "Murfreesboro", day: "Wednesday", reason: "Winter break" },
+    { date: "2026-12-31", citySlug: "nolensville", city: "Nolensville", day: "Thursday", reason: "Winter break" },
+    { date: "2027-01-01", citySlug: "smyrna", city: "Smyrna", day: "Friday", reason: "Winter break" },
   ],
 };
 
@@ -51,9 +54,10 @@ export function isClosureActive(): boolean {
   return todayInCentral() <= ACTIVE_CLOSURE.showThrough;
 }
 
-/** Closure for a given city slug, or undefined. */
+/** Next closure for a given city slug (date today or later, Central time), or undefined. */
 export function closureForCity(slug: string): HolidayClosure | undefined {
-  return ACTIVE_CLOSURE?.closures.find((c) => c.citySlug === slug);
+  const today = todayInCentral();
+  return ACTIVE_CLOSURE?.closures.find((c) => c.citySlug === slug && c.date >= today);
 }
 
 /** All closed ISO dates as a Set (for calendar use). */
