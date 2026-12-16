@@ -26,10 +26,11 @@ export interface HolidayClosureConfig {
 export const ACTIVE_CLOSURE: HolidayClosureConfig | null = {
   id: "winter-break-2026",
   bannerText:
-    "Happy holidays! NAP is on winter break: Manchester (Dec 22, Dec 29), Nolensville (Dec 24, Dec 31), Smyrna (Dec 25, Jan 1), Murfreesboro (Dec 30). All chapters are back the week of January 5.",
+    "Happy holidays! NAP is on winter break: Manchester (Dec 22, Dec 29), Murfreesboro (Dec 23, Dec 30), Nolensville (Dec 24, Dec 31), Smyrna (Dec 25, Jan 1). All chapters are back the week of January 5.",
   showThrough: "2027-01-04",
   closures: [
     { date: "2026-12-22", citySlug: "manchester", city: "Manchester", day: "Tuesday", reason: "Winter break" },
+    { date: "2026-12-23", citySlug: "murfreesboro", city: "Murfreesboro", day: "Wednesday", reason: "Winter break" },
     { date: "2026-12-24", citySlug: "nolensville", city: "Nolensville", day: "Thursday", reason: "Winter break" },
     { date: "2026-12-25", citySlug: "smyrna", city: "Smyrna", day: "Friday", reason: "Winter break" },
     { date: "2026-12-29", citySlug: "manchester", city: "Manchester", day: "Tuesday", reason: "Winter break" },

@@ -111,6 +111,11 @@ export function getScheduledClosure(
     return { reason: "Winter break" };
   }
 
+  // 2026 only: Murfreesboro starts winter break one week early (Dec 23).
+  if (year === 2026 && month === 12 && day === 23 && slug === "murfreesboro") {
+    return { reason: "Winter break" };
+  }
+
   // Winter break spans the year boundary.
   if ((month === 12 && day >= 25) || (month === 1 && day <= 2)) {
     return { reason: "Winter break" };
