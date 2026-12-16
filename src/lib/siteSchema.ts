@@ -230,6 +230,7 @@ export const HOME_PAGE_SCHEMAS = [
       byDay: "https://schema.org/Tuesday",
       startTime: "09:00:00-05:00",
       endTime: "10:00:00-05:00",
+      ...(exceptDatesFor("manchester").length > 0 && { exceptDate: exceptDatesFor("manchester") }),
     },
     location: {
       "@type": "Place",

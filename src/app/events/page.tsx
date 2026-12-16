@@ -34,7 +34,7 @@ const eventSchemas = [
     organizer: { "@type": "Organization", name: "Networking For Awesome People", url: "https://networkingforawesomepeople.com" },
     isAccessibleForFree: true,
     startDate: "2026-01-01",
-    eventSchedule: { "@type": "Schedule", repeatFrequency: "P1W", byDay: "https://schema.org/Tuesday", startTime: "09:00:00-06:00", endTime: "10:00:00-06:00" },
+    eventSchedule: { "@type": "Schedule", repeatFrequency: "P1W", byDay: "https://schema.org/Tuesday", startTime: "09:00:00-06:00", endTime: "10:00:00-06:00", ...(exceptDatesFor("manchester").length > 0 && { exceptDate: exceptDatesFor("manchester") }) },
   },
   {
     "@context": "https://schema.org",
