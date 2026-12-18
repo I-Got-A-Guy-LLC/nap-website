@@ -154,7 +154,19 @@ export function formatRecapPost(input: {
     leadership: [],
     attendees: [],
   };
-  for (const a of attendees) buckets[placeAttendee(a)].push(a);
+  // Sponsor reps: an attendee whose business matches the chapter's location
+  // sponsor (trimmed, case insensitive) renders under Location Sponsor. This
+  // takes priority over leadership, amplified and connected, so a sponsor rep
+  // with a paid or comped tier does not land in a member section.
+  const sponsorKey = locationSponsor.trim().toLowerCase();
+  const sponsorReps: RecapAttendee[] = [];
+  for (const a of attendees) {
+    if (sponsorKey && (a.business ?? "").trim().toLowerCase() === sponsorKey) {
+      sponsorReps.push(a);
+    } else {
+      buckets[placeAttendee(a)].push(a);
+    }
+  }
 
   // Display order: Amplified, Connected, Leadership, Location Sponsor,
   // Attendees. Empty person sections are omitted; Location Sponsor always
@@ -169,7 +181,11 @@ export function formatRecapPost(input: {
   if (buckets.leadership.length > 0) {
     sections.push(renderPersonSection("Leadership:", EMOJI_LEADERSHIP, buckets.leadership));
   }
-  sections.push(`Location Sponsor:\n${EMOJI_LOCATION} ${locationSponsor}`);
+  if (sponsorReps.length > 0) {
+    sections.push(renderPersonSection("Location Sponsor:", EMOJI_LOCATION, sponsorReps));
+  } else {
+    sections.push(`Location Sponsor:\n${EMOJI_LOCATION} ${locationSponsor}`);
+  }
   if (buckets.attendees.length > 0) {
     sections.push(renderPersonSection("Attendees:", "", buckets.attendees));
   }
